@@ -34,12 +34,12 @@ flowchart LR
 - Production cutover and measured downtime not established.
 
 ## Technical documentation
-- [docs/implementation.md](docs/implementation.md)
-- [docs/troubleshooting.md](docs/troubleshooting.md)
-- [docs/validation.md](docs/validation.md)
-- [docs/security.md](docs/security.md)
-- [examples/README.md](examples/README.md)
-- [architecture/README.md](architecture/README.md)
+- [Implementation](docs/implementation.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Validation](docs/validation.md)
+- [Security](docs/security.md)
+- [Reference examples](examples/README.md)
+- [Architecture](architecture/README.md)
 
 ## Confidentiality
 No proprietary configurations, credentials, personal names or internal identifiers are published. Reference examples are not execution evidence.
