@@ -24,5 +24,5 @@ Duplicate node names were resolved by assigning unique hostnames. Limited ESXi s
 ## Results and project status
 VM import and HA configuration are documented. No production cutover or quantified downtime is claimed.
 
-## Source and attribution
-Internship report, sections 3.1–3.8 and 4.2. This documentation summarizes original project work. Full reports, credentials and sensitive infrastructure identifiers are intentionally excluded.
+## Documentation scope
+This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
