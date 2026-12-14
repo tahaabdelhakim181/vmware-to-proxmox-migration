@@ -1,32 +1,32 @@
-# Retour d'expérience — Migration VMware ESXi vers Proxmox VE
+# Technical Case Study — VMware ESXi to Proxmox VE Migration
 
-## Contexte et objectif
-Étudier une alternative open source à la virtualisation propriétaire et mettre en place une infrastructure hyperconvergée intégrant stockage distribué, sauvegarde et haute disponibilité.
+## Context and objective
+Evaluate an open-source alternative to proprietary virtualization and implement hyperconverged infrastructure integrating distributed storage, backup and high availability.
 
-## Démarche réalisée
-1. Comparaison des solutions de virtualisation et sélection de Proxmox VE.
-2. Installation de trois nœuds, création du cluster et intégration des hôtes.
-3. Installation de Ceph, ajout de disques dédiés aux OSD et création du pool.
-4. Intégration de Proxmox Backup Server.
-5. Ajout du stockage ESXi dans Proxmox et import des machines virtuelles.
-6. Configuration HA et mise en place de la supervision InfluxDB/Grafana.
+## Implementation
+1. Compare virtualization platforms and select Proxmox VE.
+2. Install three nodes, create the cluster and join the hosts.
+3. Install Ceph, add dedicated OSD disks and create a storage pool.
+4. Integrate Proxmox Backup Server.
+5. Add ESXi storage to Proxmox and import virtual machines.
+6. Configure HA and deploy InfluxDB/Grafana monitoring.
 
-## Difficultés et solutions
-| Incident | Action documentée | Enseignement |
+## Technical challenges and solutions
+| Incident | Documented action | Lesson learned |
 |---|---|---|
-| Noms de nœuds identiques | Attribution de noms uniques | Préparer DNS et identité des hôtes avant le clustering |
-| Seulement 14 Go disponibles sur ESXi | Extension via iSCSI | Inventorier la capacité source avant migration |
-| Nœud indisponible | Redémarrage et réintégration avant reprise | Vérifier la santé du cluster avant import |
-| Transfert lent | Réinstallation sur un stockage cible plus grand | Dimensionner le stockage et mesurer les transferts |
-| Installation Ceph bloquée | Correction DNS et traitement des problèmes de paquets | Utiliser des dépôts authentifiés; ne pas contourner la vérification des signatures |
-| Aucun disque OSD détecté | Ajout d'un disque dédié | Séparer stockage système et stockage Ceph |
-| Basculement HA absent | Configuration manuelle des ressources HA | Tester la politique de reprise et le quorum |
+| Duplicate node names | Assign unique hostnames | Prepare DNS and host identities before clustering |
+| Only 14 GB available on ESXi | Expand storage using iSCSI | Inventory source capacity before migration |
+| Unavailable node | Restart and rejoin before retrying | Check cluster health before importing |
+| Slow transfers | Reinstall on larger target storage | Size storage appropriately and measure transfers |
+| Ceph installation failure | Correct DNS and resolve package issues | Use authenticated repositories; do not bypass signature verification |
+| No OSD disk detected | Add a dedicated disk | Separate system and Ceph storage |
+| Automatic HA failover unavailable | Configure HA resources manually | Test recovery policy and quorum |
 
-## Résultats
-Le rapport documente le cluster, le stockage Ceph, l'import de VM, les tests de sauvegarde et la configuration HA. L'amélioration de la vitesse de migration est qualitative; aucune mesure comparative chiffrée ni durée de coupure de production n'est revendiquée.
+## Results
+The report documents the cluster, Ceph storage, VM imports, backup tests and HA configuration. Migration speed improved qualitatively; no quantified comparative benchmark or production downtime is claimed.
 
-## Recommandations pour une migration future
-Inventorier les dépendances, vérifier les sauvegardes restaurables, définir les critères de recette, migrer une VM pilote, valider réseau et services, puis organiser la bascule et le retour arrière. Ces recommandations ne constituent pas des résultats historiques.
+## Recommendations for future migrations
+Inventory dependencies, verify recoverable backups, define acceptance criteria, migrate a pilot VM, validate networking and services, and plan cutover and rollback. These recommendations are not historical results.
 
-## Périmètre
-Synthèse anonymisée du rapport technique, chapitres 2 à 4. Aucun fichier propriétaire ni identifiant interne publié.
+## Scope
+Anonymized summary of the technical report, chapters 2–4. No proprietary files or internal identifiers are published.
