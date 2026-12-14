@@ -1,7 +1,7 @@
 # VMware vSphere to Proxmox VE Migration
 
 ## Project overview
-Collaborative 2024–2025 internship project (TAHA–GOUMAIR).
+.
 
 Reduce dependence on proprietary virtualization licensing through an open-source infrastructure lab.
 
