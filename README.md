@@ -1,27 +1,43 @@
-# VMware vSphere to Proxmox VE Migration
+# VMware to Proxmox VE Migration
 
-## Project overview
+**Technology stack:** VMware ESXi | Proxmox VE | KVM | Ceph | PBS
 
-Reduce dependence on proprietary virtualization licensing through an open-source infrastructure lab.
+Technical case study based on project documentation. Original enterprise files are not distributed.
 
-## Logical architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  ESXi["VMware ESXi"] --> PVE["Proxmox VE"] --> Ceph
-  PVE["Proxmox VE"] --> PBS
+ A["VMware ESXi"] -->|VM import| B["Proxmox VE cluster"]
+ B --> C["Ceph storage"]
+ B --> D["Backup server"]
 ```
 
-*Reconstructed logical diagram based on the project report; not a physical network inventory.*
+## Implementation scope
+- Install three Proxmox nodes with unique hostnames.
+- Create the cluster and join the remaining nodes.
+- Integrate Ceph storage and PBS.
+- Add ESXi as a storage source and authenticate using authorized credentials.
+- Select the VM and import it to target storage.
+- Configure HA groups and resources.
 
-## Implementation
-The team deployed three Proxmox nodes, integrated Ceph and PBS, and used the ESXi storage integration to import virtual machines. The documented workflow uses Datacenter > Storage > Add > ESXi, followed by source authentication and VM import. Credentials are omitted.
+## Technical challenges
+- Duplicate hostnames prevented cluster creation; unique names resolved the conflict.
+- Limited ESXi storage was expanded using iSCSI.
+- Unavailable cluster node was restarted and reintegrated.
+- Target storage capacity was increased to address slow migration.
 
-## Troubleshooting and limitations
-Duplicate node names were resolved by assigning unique hostnames. Limited ESXi storage was addressed with iSCSI; insufficient target disk capacity and unavailable cluster nodes also affected migration.
+## Results and limitations
+- VM import and HA configuration documented.
+- Production cutover and measured downtime not established.
 
-## Results and project status
-VM import and HA configuration are documented. No production cutover or quantified downtime is claimed.
+## Technical documentation
+- [docs/implementation.md](docs/implementation.md)
+- [docs/troubleshooting.md](docs/troubleshooting.md)
+- [docs/validation.md](docs/validation.md)
+- [docs/security.md](docs/security.md)
+- [examples/README.md](examples/README.md)
+- [architecture/README.md](architecture/README.md)
 
-## Documentation scope
-This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
+## Confidentiality
+No proprietary configurations, credentials, personal names or internal identifiers are published. Reference examples are not execution evidence.
