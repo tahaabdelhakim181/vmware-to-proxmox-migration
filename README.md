@@ -47,4 +47,4 @@ No proprietary configurations, credentials, personal names or internal identifie
 
 ## Technical experience report
 
-[Retour d'expérience (French)](docs/retour-experience.md) — implementation stages, seven documented technical difficulties, remediation, results and lessons learned.
+[Technical case study (English)](docs/retour-experience.md) — implementation stages, seven documented technical difficulties, remediation, results and lessons learned.
