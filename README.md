@@ -43,3 +43,8 @@ flowchart LR
 
 ## Confidentiality
 No proprietary configurations, credentials, personal names or internal identifiers are published. Reference examples are not execution evidence.
+
+
+## Technical experience report
+
+[Retour d'expérience (French)](docs/retour-experience.md) — implementation stages, seven documented technical difficulties, remediation, results and lessons learned.
