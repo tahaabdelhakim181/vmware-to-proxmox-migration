@@ -1,19 +1,28 @@
-# VMware to Proxmox VE Migration
+# VMware vSphere to Proxmox VE Migration
 
-## Technology scope
-VMware, Proxmox VE, KVM.
+## Project overview
+Collaborative 2024–2025 internship project (TAHA–GOUMAIR).
 
-## Reference implementation workflow
-Inventory source VMs, back up disks, import into Proxmox, verify guest boot and network connectivity, then plan cutover and rollback.
+Reduce dependence on proprietary virtualization licensing through an open-source infrastructure lab.
 
-## Documentation status
-This repository is being assembled as a technical portfolio. The workflow above is a reconstructed reference procedure, not a verified record of execution. Original project materials, software versions, configurations and test results remain to be verified.
+## Logical architecture
 
-## Validation criteria
-- Record environment prerequisites and versions.
-- Document configuration and architecture.
-- Capture functional test evidence and recovery procedures.
-- Record observed results and limitations.
+```mermaid
+flowchart LR
+  ESXi --> Proxmox VE --> Ceph
+  Proxmox VE --> PBS
+```
 
-## Security
-Exclude credentials, private keys, confidential infrastructure details and proprietary third-party material.
+*Reconstructed logical diagram based on the project report; not a physical network inventory.*
+
+## Implementation
+The team deployed three Proxmox nodes, integrated Ceph and PBS, and used the ESXi storage integration to import virtual machines. The documented workflow uses Datacenter > Storage > Add > ESXi, followed by source authentication and VM import. Credentials are omitted.
+
+## Troubleshooting and limitations
+Duplicate node names were resolved by assigning unique hostnames. Limited ESXi storage was addressed with iSCSI; insufficient target disk capacity and unavailable cluster nodes also affected migration.
+
+## Results and project status
+VM import and HA configuration are documented. No production cutover or quantified downtime is claimed.
+
+## Source and attribution
+Internship report, sections 3.1–3.8 and 4.2. This documentation summarizes original project work. Full reports, credentials and sensitive infrastructure identifiers are intentionally excluded.
