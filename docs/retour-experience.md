@@ -29,4 +29,4 @@ The report documents the cluster, Ceph storage, VM imports, backup tests and HA 
 Inventory dependencies, verify recoverable backups, define acceptance criteria, migrate a pilot VM, validate networking and services, and plan cutover and rollback. These recommendations are not historical results.
 
 ## Scope
-Anonymized summary of the technical report, chapters 2–4. No proprietary files or internal identifiers are published.
+Anonymized summary of the technical report, chapters 2: 4. No proprietary files or internal identifiers are published.
