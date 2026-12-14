@@ -1,7 +1,6 @@
 # VMware vSphere to Proxmox VE Migration
 
 ## Project overview
-.
 
 Reduce dependence on proprietary virtualization licensing through an open-source infrastructure lab.
 
@@ -9,8 +8,8 @@ Reduce dependence on proprietary virtualization licensing through an open-source
 
 ```mermaid
 flowchart LR
-  ESXi --> Proxmox VE --> Ceph
-  Proxmox VE --> PBS
+  ESXi["VMware ESXi"] --> PVE["Proxmox VE"] --> Ceph
+  PVE["Proxmox VE"] --> PBS
 ```
 
 *Reconstructed logical diagram based on the project report; not a physical network inventory.*
