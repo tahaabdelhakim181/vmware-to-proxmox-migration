@@ -2,6 +2,8 @@
 
 **Technology stack:** VMware ESXi | Proxmox VE | KVM | Ceph | PBS
 
+![VMware ESXi](https://img.shields.io/badge/VMware%20ESXi-334155?style=flat-square) ![Proxmox VE](https://img.shields.io/badge/Proxmox%20VE-334155?style=flat-square) ![KVM](https://img.shields.io/badge/KVM-334155?style=flat-square) ![Ceph](https://img.shields.io/badge/Ceph-334155?style=flat-square) ![PBS](https://img.shields.io/badge/PBS-334155?style=flat-square)
+
 Technical case study based on project documentation. Original enterprise files are not distributed.
 
 ## Architecture
