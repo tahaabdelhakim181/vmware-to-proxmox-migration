@@ -1,0 +1,10 @@
+*.pem
+*.key
+.env
+.env.*
+*.vmdk
+*.qcow2
+*.ova
+*.ovf
+*.tfstate*
+*.p12
