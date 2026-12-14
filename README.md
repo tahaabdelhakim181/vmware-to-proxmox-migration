@@ -44,7 +44,6 @@ flowchart LR
 ## Confidentiality
 No proprietary configurations, credentials, personal names or internal identifiers are published. Reference examples are not execution evidence.
 
-
 ## Technical experience report
 
-[Technical case study (English)](docs/retour-experience.md) — implementation stages, seven documented technical difficulties, remediation, results and lessons learned.
+[Technical case study](docs/retour-experience.md): implementation stages, seven documented technical difficulties, remediation, results and lessons learned.
