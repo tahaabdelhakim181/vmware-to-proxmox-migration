@@ -1,4 +1,4 @@
-# Technical Case Study — VMware ESXi to Proxmox VE Migration
+# Technical Case Study: VMware ESXi to Proxmox VE Migration
 
 ## Context and objective
 Evaluate an open-source alternative to proprietary virtualization and implement hyperconverged infrastructure integrating distributed storage, backup and high availability.
