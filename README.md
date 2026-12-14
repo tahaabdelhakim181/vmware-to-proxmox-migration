@@ -47,3 +47,7 @@ No proprietary configurations, credentials, personal names or internal identifie
 ## Technical experience report
 
 [Technical case study](docs/retour-experience.md): implementation stages, seven documented technical difficulties, remediation, results and lessons learned.
+
+## Migration automation
+
+[Reference scripts and rollback procedure](scripts/README.md)
